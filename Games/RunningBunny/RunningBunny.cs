@@ -20,8 +20,7 @@ public class RunningBunny : VisibleGameObject
                 frames.Add(new Vector2(x, y));
             }
         }
-        var size = new Vector2(470, 518);
-
+        var size = new Vector2(475, 518);
         Body = new AnimatedTilesSprite(tilesTexture, frames.ToArray(), size, 0.1f, 0.5f);
         Body.StartAnimation(true);
     }
@@ -38,7 +37,7 @@ public class RunningBunny : VisibleGameObject
     }
     public override void Draw(float delta)
     {
-        Body.DrawAllTiles();
+        //Body.DrawAllTiles();
 
         // ReSharper disable PossibleLossOfFraction
         Body.DrawAnimation(new Vector2(RunningBunnyGame.Current.WindowWidth/2, RunningBunnyGame.Current.WindowHeight / 2), delta);
@@ -50,4 +49,5 @@ public class RunningBunny : VisibleGameObject
     public Vector2 Location { get; set; }
     public AnimatedTilesSprite Body { get; set; }
     #endregion
+
 }
