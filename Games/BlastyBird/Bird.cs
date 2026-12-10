@@ -32,7 +32,10 @@ public class Bird : VisibleGameObject
     #region Overrides
     public override void Update(float delta)
     {
+        YVelocity += 15;
+        if (Game.KeyboardManager.IsKeyPressed(KeyboardKey.Space)) YVelocity = -500;
         
+        Location = Location.Move(Go.Down, YVelocity * delta);
     }
     public override void Draw(float delta)
     {
@@ -44,5 +47,7 @@ public class Bird : VisibleGameObject
     #region Properties
     public Vector2 Location { get; set; }
     public AnimatedTilesSprite Body { get; set; }
+
+    public float YVelocity { get; set; }
     #endregion
 }
