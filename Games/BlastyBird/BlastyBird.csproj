@@ -10,6 +10,11 @@
   <ItemGroup>
     <None Remove="Resources\bird-tiles.png" />
     <None Remove="Resources\bird.png" />
+    <None Remove="Resources\crash.wav" />
+    <None Remove="Resources\dead-bird.png" />
+    <None Remove="Resources\fall_dead.wav" />
+    <None Remove="Resources\score.wav" />
+    <None Remove="Resources\swoosh.wav" />
   </ItemGroup>
 
   <ItemGroup>
@@ -17,6 +22,21 @@
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
     <Content Include="Resources\bird.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\crash.wav">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\dead-bird.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\fall_dead.wav">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\score.wav">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\swoosh.wav">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
   </ItemGroup>
