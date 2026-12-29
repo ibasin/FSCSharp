@@ -16,6 +16,11 @@ public class Communicator : GameObject
             SendUpdate();
             HasToken = false;
         }
+        else
+        {
+            NoUpdatesDelta += delta;
+            if (AmPlayingLeft && NoUpdatesDelta > 0.25f) HasToken = true;
+        }
     }
     #endregion
 
@@ -37,6 +42,7 @@ public class Communicator : GameObject
         // ReSharper restore ConditionIsAlwaysTrueOrFalseAccordingToNullableAPIContract
 
         HasToken = true;
+        NoUpdatesDelta = 0;
     }
     public void SendUpdate()
     {
@@ -54,6 +60,8 @@ public class Communicator : GameObject
 
     #region Properties
     public PingPongWebApiDataContext WebApiDataContext { get; } = new();
+    private float NoUpdatesDelta { get; set; }
+    
     public static bool AmPlayingLeft { get; set; }
     public static bool HasToken { get; set; }
     #endregion
