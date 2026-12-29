@@ -1,10 +1,6 @@
-﻿using System.Numerics;
-using PingPong.Api;
-using PingPong.Api.ApiClient;
-using PingPong.Api.ApiServer;
+﻿using PingPong.Api.ApiClient;
 using PingPong.Networking;
 using WebMonk;
-using HandshakeInput = PingPong.Api.ApiClient.HandshakeInput;
 
 namespace PingPong;
 
