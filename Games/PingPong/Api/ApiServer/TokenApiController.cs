@@ -1,9 +1,12 @@
 ﻿using Supermodel.Presentation.WebMonk.Controllers.Api;
+using static PingPong.Ball;
 
 namespace PingPong.Api.ApiServer;
 
 public class TokenInput
 {
+    public Serving BallServingState { get; set; }
+
     public Vector2AsClass BallLocation { get; set; } = null!;
     public Vector2AsClass BallVelocity { get; set; } = null!;
 
