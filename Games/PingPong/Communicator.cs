@@ -29,8 +29,8 @@ public class Communicator : GameObject
             PingPongGame.Current.Ball.Location = input.BallLocation.ToVector2();
             PingPongGame.Current.Ball.Velocity = input.BallVelocity.ToVector2();
 
-            if (AmPlayingLeft) PingPongGame.Current.LeftPaddle.Location = input.PaddleLocation.ToVector2();
-            else PingPongGame.Current.RightPaddle.Location = input.PaddleLocation.ToVector2();
+            if (AmPlayingLeft) PingPongGame.Current.RightPaddle.Location = input.PaddleLocation.ToVector2();
+            else PingPongGame.Current.LeftPaddle.Location = input.PaddleLocation.ToVector2();
         }
         // ReSharper restore ConditionIsAlwaysTrueOrFalseAccordingToNullableAPIContract
 
