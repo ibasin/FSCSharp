@@ -16,6 +16,4 @@ sqlite3/
 *.v2
 *.v5
 *.vsidx
-/.vs/FancyShmanCSharp.slnx/v18/DocumentLayout.backup.json
-/.vs/FancyShmanCSharp.slnx/v18/DocumentLayout.json
-/.vs/FancyShmanCSharp/CopilotIndices/
+.vs/
