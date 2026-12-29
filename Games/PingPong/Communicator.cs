@@ -29,8 +29,8 @@ public class Communicator : GameObject
             PingPongGame.Current.Ball.Location = input.BallLocation.ToVector2();
             PingPongGame.Current.Ball.Velocity = input.BallVelocity.ToVector2();
 
-            if (AmPlayingLeft) PingPongGame.Current.RightPaddle.Location = input.PaddleLocation.ToVector2();
-            else PingPongGame.Current.LeftPaddle.Location = input.PaddleLocation.ToVector2();
+            if (AmPlayingLeft) PingPongGame.Current.LeftPaddle.Location = input.PaddleLocation.ToVector2();
+            else PingPongGame.Current.RightPaddle.Location = input.PaddleLocation.ToVector2();
         }
         // ReSharper restore ConditionIsAlwaysTrueOrFalseAccordingToNullableAPIContract
 
@@ -38,11 +38,13 @@ public class Communicator : GameObject
     }
     public void SendUpdate()
     {
+        var myPaddle = AmPlayingLeft ? PingPongGame.Current.LeftPaddle : PingPongGame.Current.RightPaddle;
+
         _ = WebApiDataContext.TokenAsync(new TokenInput
         {
             BallLocation = PingPongGame.Current.Ball.Location.ToVector2AsClass(),
             BallVelocity = PingPongGame.Current.Ball.Velocity.ToVector2AsClass(),
-            PaddleLocation = PingPongGame.Current.RightPaddle.Location.ToVector2AsClass(),
+            PaddleLocation = myPaddle.Location.ToVector2AsClass(),
         });
     }
     #endregion
