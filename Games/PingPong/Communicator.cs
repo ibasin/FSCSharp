@@ -32,7 +32,15 @@ public class Communicator : GameObject
             PingPongGame.Current.RightPaddle != null && 
             PingPongGame.Current.LeftPaddle != null)
         {
-            PingPongGame.Current.Ball.ServingState |= input.BallServingState;
+            if (input.BallServingState == Ball.Serving.None || PingPongGame.Current.Ball.ServingState == Ball.Serving.None)
+            {
+                PingPongGame.Current.Ball.ServingState = Ball.Serving.None;
+            }
+            else
+            {
+                PingPongGame.Current.Ball.ServingState = input.BallServingState;
+            }
+            
             PingPongGame.Current.Ball.Location = input.BallLocation.ToVector2();
             PingPongGame.Current.Ball.Velocity = input.BallVelocity.ToVector2();
 
