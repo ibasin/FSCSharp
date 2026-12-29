@@ -1,6 +1,5 @@
 ﻿using FSCSharp;
 using Raylib_cs;
-using System.Data.Common;
 using System.Numerics;
 
 namespace BlastyBird;
