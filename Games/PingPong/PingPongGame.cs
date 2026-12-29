@@ -57,12 +57,20 @@ public class PingPongGame : Game<PingPongGame>
                 {
                     LeftPaddle = new LeftPaddle(new Vector2(50, Current.WindowHeight / 2f), Color.Green);
                     RightPaddle = new RightPaddleRemoteComputer(new Vector2(Current.WindowWidth - 50, Current.WindowHeight / 2f), Color.Red);
+                    
+                    LeftPaddle.UpKey = KeyboardKey.Up;
+                    LeftPaddle.DownKey = KeyboardKey.Down;
+                    
                     break;
                 }
                 else
                 {
                     LeftPaddle = new LeftPaddleRemoteComputer(new Vector2(50, Current.WindowHeight / 2f), Color.Green);
                     RightPaddle = new RightPaddle(new Vector2(Current.WindowWidth - 50, Current.WindowHeight / 2f), Color.Red);
+                    
+                    LeftPaddle.UpKey = KeyboardKey.Up;
+                    LeftPaddle.DownKey = KeyboardKey.Down;
+                    
                     break;
                 }
             }

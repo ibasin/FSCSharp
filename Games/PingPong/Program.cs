@@ -94,16 +94,6 @@ public static class Program
                 }
                 Console.Write("Invalid selection. Try again: ");
             }
-
-            //await using (var webApiDataContext = new PingPongWebApiDataContext())
-            //{
-            //    var output = await webApiDataContext.TokenAsync(new TokenInput
-            //    {
-            //        BallLocation = Vector2.Zero.ToVector2AsClass(),
-            //        BallVelocity = Vector2.Zero.ToVector2AsClass(),
-            //        PaddleLocation = Vector2.Zero.ToVector2AsClass()
-            //    });
-            //}
         }
 
         using var game = new PingPongGame(gameMode);

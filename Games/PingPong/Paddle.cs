@@ -64,8 +64,8 @@ public abstract class Paddle : VisibleGameObject
     #endregion
 
     #region Properties
-    public KeyboardKey UpKey { get; }
-    public KeyboardKey DownKey { get; }
+    public KeyboardKey UpKey { get; set; }
+    public KeyboardKey DownKey { get; set; }
 
     public Vector2 Location { get; set; }
     public Color Color { get; }
