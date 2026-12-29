@@ -10,7 +10,7 @@ internal class Program
         var sb = modelGenerator.GenerateModels();
         var code = sb.ToString();
 
-        File.WriteAllText(@"..\..\..\..\..\PingPong\ApiClient\Supermodel.Mobile.ModelsForRuntime.cs", code);
+        File.WriteAllText(@"..\..\..\..\..\PingPong\Api\ApiClient\Supermodel.Mobile.ModelsForRuntime.cs", code);
 
         Console.WriteLine("All done!");
     }

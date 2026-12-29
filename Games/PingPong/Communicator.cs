@@ -2,6 +2,7 @@
 using PingPong.Api;
 using PingPong.Api.ApiClient;
 using PingPong.Api.ApiServer;
+using Supermodel.ApiClient.Models;
 
 namespace PingPong;
 
@@ -26,6 +27,7 @@ public class Communicator : GameObject
             PingPongGame.Current.RightPaddle != null && 
             PingPongGame.Current.LeftPaddle != null)
         {
+            PingPongGame.Current.Ball.ServingState = input.BallServingState;
             PingPongGame.Current.Ball.Location = input.BallLocation.ToVector2();
             PingPongGame.Current.Ball.Velocity = input.BallVelocity.ToVector2();
 
@@ -42,6 +44,7 @@ public class Communicator : GameObject
 
         _ = WebApiDataContext.TokenAsync(new TokenInput
         {
+            BallServingState = PingPongGame.Current.Ball.ServingState,
             BallLocation = PingPongGame.Current.Ball.Location.ToVector2AsClass(),
             BallVelocity = PingPongGame.Current.Ball.Velocity.ToVector2AsClass(),
             PaddleLocation = myPaddle.Location.ToVector2AsClass(),
