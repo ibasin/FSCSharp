@@ -1,0 +1,55 @@
+﻿using FSCSharp;
+using PingPong.Api;
+using PingPong.Api.ApiClient;
+using PingPong.Api.ApiServer;
+
+namespace PingPong;
+
+public class Communicator : GameObject
+{
+    #region Overrides
+    public override void Update(float delta)
+    {
+        if (HasToken)
+        {
+            SendUpdate();
+            HasToken = false;
+        }
+    }
+    #endregion
+
+    #region Methods
+    public void ProcessUpdate(TokenInput input)
+    {
+        // ReSharper disable ConditionIsAlwaysTrueOrFalseAccordingToNullableAPIContract
+        if (PingPongGame.Current.Ball != null && 
+            PingPongGame.Current.RightPaddle != null && 
+            PingPongGame.Current.LeftPaddle != null)
+        {
+            PingPongGame.Current.Ball.Location = input.BallLocation.ToVector2();
+            PingPongGame.Current.Ball.Velocity = input.BallVelocity.ToVector2();
+
+            if (AmPlayingLeft) PingPongGame.Current.RightPaddle.Location = input.PaddleLocation.ToVector2();
+            else PingPongGame.Current.LeftPaddle.Location = input.PaddleLocation.ToVector2();
+        }
+        // ReSharper restore ConditionIsAlwaysTrueOrFalseAccordingToNullableAPIContract
+
+        HasToken = true;
+    }
+    public void SendUpdate()
+    {
+        _ = WebApiDataContext.TokenAsync(new TokenInput
+        {
+            BallLocation = PingPongGame.Current.Ball.Location.ToVector2AsClass(),
+            BallVelocity = PingPongGame.Current.Ball.Velocity.ToVector2AsClass(),
+            PaddleLocation = PingPongGame.Current.RightPaddle.Location.ToVector2AsClass(),
+        });
+    }
+    #endregion
+
+    #region Properties
+    public PingPongWebApiDataContext WebApiDataContext { get; } = new();
+    public static bool AmPlayingLeft { get; set; }
+    public static bool HasToken { get; set; }
+    #endregion
+}

@@ -53,6 +53,9 @@ public class PingPongGame : Game<PingPongGame>
             }
             if (gameMode == "m2")
             {
+                Communicator = new Communicator();
+                GameObjects.Add(Communicator);
+
                 if (Program.IsPlayingLeft)
                 {
                     LeftPaddle = new LeftPaddle(new Vector2(50, Current.WindowHeight / 2f), Color.Green);
@@ -91,6 +94,8 @@ public class PingPongGame : Game<PingPongGame>
     public Paddle RightPaddle { get; }
 
     public Ball Ball { get; }
+
+    public Communicator? Communicator { get; }
 
     public ScoreKeeper ScoreKeeper { get; }
     #endregion
