@@ -56,7 +56,7 @@ public class PingPongGame : Game<PingPongGame>
                 Communicator = new Communicator();
                 GameObjects.Add(Communicator);
 
-                if (Program.IsPlayingLeft)
+                if (Communicator.AmPlayingLeft)
                 {
                     LeftPaddle = new LeftPaddle(new Vector2(50, Current.WindowHeight / 2f), Color.Green);
                     RightPaddle = new RightPaddleRemoteComputer(new Vector2(Current.WindowWidth - 50, Current.WindowHeight / 2f), Color.Red);
