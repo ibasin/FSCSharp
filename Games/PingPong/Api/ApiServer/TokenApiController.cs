@@ -16,20 +16,28 @@ public class TokenApiController : CommandApiController<TokenInput, TokenOutput>
 {
     protected override Task<TokenOutput> ExecuteAsync(TokenInput input)
     {
-        PingPongGame.Current.Ball.Location = input.BallLocation.ToVector2();
-        PingPongGame.Current.Ball.Velocity = input.BallVelocity.ToVector2();
-
-        if (Program.IsPlayingLeft)
+        // ReSharper disable ConditionIsAlwaysTrueOrFalseAccordingToNullableAPIContract
+        if (PingPongGame.Current != null && 
+            PingPongGame.Current.Ball != null && 
+            PingPongGame.Current.RightPaddle != null && 
+            PingPongGame.Current.LeftPaddle != null)
         {
-            PingPongGame.Current.RightPaddle.Location = input.PaddleLocation.ToVector2();
-            ((RightPaddleRemoteComputer)PingPongGame.Current.RightPaddle).HasToken = true;
-        }
-        else
-        {
-            PingPongGame.Current.LeftPaddle.Location = input.PaddleLocation.ToVector2();
-            ((LeftPaddleRemoteComputer)PingPongGame.Current.LeftPaddle).HasToken = true;
-        }
+            PingPongGame.Current.Ball.Location = input.BallLocation.ToVector2();
+            PingPongGame.Current.Ball.Velocity = input.BallVelocity.ToVector2();
 
+            if (Program.IsPlayingLeft)
+            {
+                PingPongGame.Current.RightPaddle.Location = input.PaddleLocation.ToVector2();
+                ((RightPaddleRemoteComputer)PingPongGame.Current.RightPaddle).HasToken = true;
+            }
+            else
+            {
+                PingPongGame.Current.LeftPaddle.Location = input.PaddleLocation.ToVector2();
+                ((LeftPaddleRemoteComputer)PingPongGame.Current.LeftPaddle).HasToken = true;
+            }
+        }
+        // ReSharper restore ConditionIsAlwaysTrueOrFalseAccordingToNullableAPIContract
+        
         return Task.FromResult(new TokenOutput());
     }
 }
