@@ -53,6 +53,7 @@ public static class Program
                 {
                     Console.WriteLine($"\nHandshake with {Peer} successful!");
                     Communicator.AmPlayingLeft = false;
+                    Communicator.HasToken = false;
                     break;
                 }
                 if (!Console.KeyAvailable) continue;
@@ -82,6 +83,7 @@ public static class Program
                             {
                                 Console.WriteLine($"Handshake with {Peer} successful!");
                                 Communicator.AmPlayingLeft = true;
+                                Communicator.HasToken = true;
                                 break;
                             }
                             else
