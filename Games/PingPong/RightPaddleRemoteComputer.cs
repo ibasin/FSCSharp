@@ -19,7 +19,7 @@ public class RightPaddleRemoteComputer : LeftPaddle, IComputerPaddle
     }
     public override void PostUpdate(float delta)
     {
-        if (HasToken)
+        if (!HasToken)
         {
             var webApiDataContext = new PingPongWebApiDataContext();
             _ = webApiDataContext.TokenAsync(new TokenInput
@@ -28,7 +28,7 @@ public class RightPaddleRemoteComputer : LeftPaddle, IComputerPaddle
                 BallVelocity = PingPongGame.Current.Ball.Velocity.ToVector2AsClass(),
                 PaddleLocation = PingPongGame.Current.LeftPaddle.Location.ToVector2AsClass()
             });
-            HasToken = false;
+            HasToken = true;
         }
     }
     #endregion
