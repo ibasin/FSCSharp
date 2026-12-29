@@ -2,6 +2,7 @@
 using System.Numerics;
 using PingPong.Api;
 using PingPong.Api.ApiClient;
+using PingPong.Api.ApiServer;
 
 namespace PingPong;
 
@@ -22,7 +23,7 @@ public class LeftPaddleRemoteComputer : LeftPaddle, IComputerPaddle
         _ = webApiDataContext.TokenAsync(new TokenInput
         {
             BallLocation = PingPongGame.Current.Ball.Location.ToVector2AsClass(),
-            BallVelocity = PingPongGame.Current.Ball.Velocity.ToVector2AsClass(),,
+            BallVelocity = PingPongGame.Current.Ball.Velocity.ToVector2AsClass(),
             PaddleLocation = PingPongGame.Current.RightPaddle.Location.ToVector2AsClass(),
         });
     }
@@ -49,9 +50,9 @@ public class RightPaddleRemoteComputer : LeftPaddle, IComputerPaddle
         var webApiDataContext = new PingPongWebApiDataContext();
         _ = webApiDataContext.TokenAsync(new TokenInput
         {
-            BallLocation = PingPongGame.Current.Ball.Location,
-            BallVelocity = PingPongGame.Current.Ball.Velocity,
-            PaddleLocation = PingPongGame.Current.LeftPaddle.Location
+            BallLocation = PingPongGame.Current.Ball.Location.ToVector2AsClass(),
+            BallVelocity = PingPongGame.Current.Ball.Velocity.ToVector2AsClass(),
+            PaddleLocation = PingPongGame.Current.LeftPaddle.Location.ToVector2AsClass()
         });
     }
     #endregion

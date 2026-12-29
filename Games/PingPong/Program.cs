@@ -1,8 +1,10 @@
 ﻿using System.Numerics;
-using PingPong.ApiClient;
+using PingPong.Api;
+using PingPong.Api.ApiClient;
+using PingPong.Api.ApiServer;
 using PingPong.Networking;
-using Supermodel.ApiClient.Models;
 using WebMonk;
+using HandshakeInput = PingPong.Api.ApiClient.HandshakeInput;
 
 namespace PingPong;
 
@@ -97,9 +99,9 @@ public static class Program
             {
                 var output = await webApiDataContext.TokenAsync(new TokenInput
                 {
-                    BallLocation = Vector2.Zero,
-                    BallVelocity = Vector2.Zero,
-                    PaddleLocation = Vector2.Zero
+                    BallLocation = Vector2.Zero.ToVector2AsClass(),
+                    BallVelocity = Vector2.Zero.ToVector2AsClass(),
+                    PaddleLocation = Vector2.Zero.ToVector2AsClass()
                 });
             }
         }

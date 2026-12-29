@@ -9,9 +9,5 @@ public static class Vector2Ex
     {
         return new Vector2(me.X, me.Y);
     }
-    public static Vector2 ToVector2(this ApiClient.Vector2AsClass me)
-    {
-        return new Vector2(me.X, me.Y);
-    }
     #endregion
 }

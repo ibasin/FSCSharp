@@ -3,6 +3,7 @@
 //
 
 
+using PingPong.Api.ApiServer;
 using Supermodel.Client.Backend.DataContext.WebApi;
 // ReSharper disable RedundantUsingDirective
 using System;
@@ -23,8 +24,10 @@ public static class HandshakeCommandExt
 {
 	public static async Task<HandshakeOutput> HandshakeAsync(this WebApiDataContext me, HandshakeInput input)
 	{
-		return await me.ExecutePostAsync<HandshakeInput, HandshakeOutput>("Handshake", input);
-	}
+        #pragma warning disable CS8603 // Possible null reference return.
+        return await me.ExecutePostAsync<HandshakeInput, HandshakeOutput>("Handshake", input);
+        #pragma warning restore CS8603 // Possible null reference return.
+    }
 }
 // ReSharper disable once PartialTypeWithSinglePart
 public partial class HandshakeInput
@@ -48,24 +51,26 @@ public static class TokenCommandExt
 {
 	public static async Task<TokenOutput> TokenAsync(this WebApiDataContext me, TokenInput input)
 	{
-		return await me.ExecutePostAsync<TokenInput, TokenOutput>("Token", input);
-	}
+        #pragma warning disable CS8603 // Possible null reference return.
+        return await me.ExecutePostAsync<TokenInput, TokenOutput>("Token", input);
+        #pragma warning restore CS8603 // Possible null reference return.
+    }
 }
 // ReSharper disable once PartialTypeWithSinglePart
-public partial class TokenInput
-{
-	#region Properties
-	public Vector2AsClass BallLocation { get; set; } = new Vector2AsClass();
-	public Vector2AsClass BallVelocity { get; set; } = new Vector2AsClass();
-	public Vector2AsClass PaddleLocation { get; set; } = new Vector2AsClass();
-	#endregion
-}
-// ReSharper disable once PartialTypeWithSinglePart
-public partial class TokenOutput
-{
-	#region Properties
-	#endregion
-}
+//public partial class TokenInput
+//{
+//	#region Properties
+//	public Vector2AsClass BallLocation { get; set; } = new Vector2AsClass();
+//	public Vector2AsClass BallVelocity { get; set; } = new Vector2AsClass();
+//	public Vector2AsClass PaddleLocation { get; set; } = new Vector2AsClass();
+//	#endregion
+//}
+//// ReSharper disable once PartialTypeWithSinglePart
+//public partial class TokenOutput
+//{
+//	#region Properties
+//	#endregion
+//}
 #endregion
 
 #region Types models depend on and types that were specifically marked with [IncludeInApiClient]
