@@ -73,7 +73,7 @@ public class PingPongGame : Game<PingPongGame>
 
         CLib.Unfocus();
 
-        Ball = new Ball(Vector2.Zero).InitForServing(Random.Shared.Next(2) == 0 ? LeftPaddle : RightPaddle);
+        Ball = new Ball(Vector2.Zero).InitForServing(LeftPaddle);
         GameObjects.Add(Ball);
     }
     #endregion
