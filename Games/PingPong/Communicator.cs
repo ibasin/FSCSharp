@@ -19,7 +19,8 @@ public class Communicator : GameObject
         else
         {
             NoUpdatesDelta += delta;
-            if (AmPlayingLeft && NoUpdatesDelta > 0.25f) HasToken = true;
+            if (AmPlayingLeft && NoUpdatesDelta > 0.25f) 
+                HasToken = true;
         }
     }
     #endregion
