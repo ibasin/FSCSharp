@@ -18,7 +18,7 @@ public class Communicator : GameObject
     {
         if (HasToken)
         {
-            Console.WriteLine($"{DateTime.UtcNow.Ticks}: Sending update...");
+            //Console.WriteLine($"{DateTime.UtcNow.Ticks}: Sending update...");
             SendUpdate();
             HasToken = false;
         }
@@ -64,7 +64,7 @@ public class Communicator : GameObject
     #region Methods
     public void ProcessRemoteUpdate(TokenInput input)
     {
-        Console.WriteLine($"{DateTime.UtcNow.Ticks}: Receiving update...");
+        //Console.WriteLine($"{DateTime.UtcNow.Ticks}: Receiving update...");
         LastUnprocessedTokenInput = input;
     }
     public void SendUpdate()
