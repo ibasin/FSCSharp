@@ -20,7 +20,7 @@ public class TokenApiController : CommandApiController<TokenInput, TokenOutput>
     protected override Task<TokenOutput> ExecuteAsync(TokenInput input)
     {
         // ReSharper disable once ConditionalAccessQualifierIsNonNullableAccordingToAPIContract
-        PingPongGame.Current?.Communicator?.ProcessUpdate(input);
+        PingPongGame.Current?.Communicator?.ProcessRemoteUpdate(input);
 
         return Task.FromResult(new TokenOutput());
     }

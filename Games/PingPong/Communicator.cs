@@ -9,7 +9,12 @@ namespace PingPong;
 public class Communicator : GameObject
 {
     #region Overrides
+
     public override void Update(float delta)
+    {
+        //do nothing
+    }
+    public override void PostUpdate(float delta)
     {
         if (HasToken)
         {
@@ -19,41 +24,48 @@ public class Communicator : GameObject
         }
         else
         {
-            NoUpdatesDelta += delta;
-            if (AmPlayingLeft && NoUpdatesDelta > 0.25f) HasToken = true;
+            if (LastUnprocessedTokenInput != null)
+            {
+                // ReSharper disable ConditionIsAlwaysTrueOrFalseAccordingToNullableAPIContract
+                if (PingPongGame.Current.Ball != null && 
+                    PingPongGame.Current.RightPaddle != null && 
+                    PingPongGame.Current.LeftPaddle != null)
+                {
+                    if (LastUnprocessedTokenInput.BallServingState == Ball.Serving.None || PingPongGame.Current.Ball.ServingState == Ball.Serving.None)
+                    {
+                        PingPongGame.Current.Ball.ServingState = Ball.Serving.None;
+                    }
+                    else
+                    {
+                        PingPongGame.Current.Ball.ServingState = LastUnprocessedTokenInput.BallServingState;
+                    }
+            
+                    PingPongGame.Current.Ball.Location = LastUnprocessedTokenInput.BallLocation.ToVector2();
+                    PingPongGame.Current.Ball.Velocity = LastUnprocessedTokenInput.BallVelocity.ToVector2();
+
+                    if (AmPlayingLeft) PingPongGame.Current.RightPaddle.Location = LastUnprocessedTokenInput.PaddleLocation.ToVector2();
+                    else PingPongGame.Current.LeftPaddle.Location = LastUnprocessedTokenInput.PaddleLocation.ToVector2();
+                }
+                // ReSharper restore ConditionIsAlwaysTrueOrFalseAccordingToNullableAPIContract
+
+                HasToken = true;
+                NoUpdatesDelta = 0;
+                LastUnprocessedTokenInput = null;
+            }
+            else
+            {
+                NoUpdatesDelta += delta;
+                if (AmPlayingLeft && NoUpdatesDelta > 0.25f) HasToken = true;
+            }
         }
     }
     #endregion
 
     #region Methods
-    public void ProcessUpdate(TokenInput input)
+    public void ProcessRemoteUpdate(TokenInput input)
     {
         Console.WriteLine($"{DateTime.UtcNow.Ticks}: Receiving update...");
-
-        // ReSharper disable ConditionIsAlwaysTrueOrFalseAccordingToNullableAPIContract
-        if (PingPongGame.Current.Ball != null && 
-            PingPongGame.Current.RightPaddle != null && 
-            PingPongGame.Current.LeftPaddle != null)
-        {
-            if (input.BallServingState == Ball.Serving.None || PingPongGame.Current.Ball.ServingState == Ball.Serving.None)
-            {
-                PingPongGame.Current.Ball.ServingState = Ball.Serving.None;
-            }
-            else
-            {
-                PingPongGame.Current.Ball.ServingState = input.BallServingState;
-            }
-            
-            PingPongGame.Current.Ball.Location = input.BallLocation.ToVector2();
-            PingPongGame.Current.Ball.Velocity = input.BallVelocity.ToVector2();
-
-            if (AmPlayingLeft) PingPongGame.Current.RightPaddle.Location = input.PaddleLocation.ToVector2();
-            else PingPongGame.Current.LeftPaddle.Location = input.PaddleLocation.ToVector2();
-        }
-        // ReSharper restore ConditionIsAlwaysTrueOrFalseAccordingToNullableAPIContract
-
-        HasToken = true;
-        NoUpdatesDelta = 0;
+        LastUnprocessedTokenInput = input;
     }
     public void SendUpdate()
     {
@@ -70,6 +82,8 @@ public class Communicator : GameObject
     #endregion
 
     #region Properties
+    public TokenInput? LastUnprocessedTokenInput { get; set; }
+
     public PingPongWebApiDataContext WebApiDataContext { get; } = new();
     private float NoUpdatesDelta { get; set; }
     
