@@ -24,27 +24,28 @@ public class Communicator : GameObject
         }
         else
         {
-            if (LastUnprocessedTokenInput != null)
+            var input = LastUnprocessedTokenInput;
+            if (input != null)
             {
                 // ReSharper disable ConditionIsAlwaysTrueOrFalseAccordingToNullableAPIContract
                 if (PingPongGame.Current.Ball != null && 
                     PingPongGame.Current.RightPaddle != null && 
                     PingPongGame.Current.LeftPaddle != null)
                 {
-                    if (LastUnprocessedTokenInput.BallServingState == Ball.Serving.None || PingPongGame.Current.Ball.ServingState == Ball.Serving.None)
+                    if (input.BallServingState == Ball.Serving.None || PingPongGame.Current.Ball.ServingState == Ball.Serving.None)
                     {
                         PingPongGame.Current.Ball.ServingState = Ball.Serving.None;
                     }
                     else
                     {
-                        PingPongGame.Current.Ball.ServingState = LastUnprocessedTokenInput.BallServingState;
+                        PingPongGame.Current.Ball.ServingState = input.BallServingState;
                     }
             
-                    PingPongGame.Current.Ball.Location = LastUnprocessedTokenInput.BallLocation.ToVector2();
-                    PingPongGame.Current.Ball.Velocity = LastUnprocessedTokenInput.BallVelocity.ToVector2();
+                    PingPongGame.Current.Ball.Location = input.BallLocation.ToVector2();
+                    PingPongGame.Current.Ball.Velocity = input.BallVelocity.ToVector2();
 
-                    if (AmPlayingLeft) PingPongGame.Current.RightPaddle.Location = LastUnprocessedTokenInput.PaddleLocation.ToVector2();
-                    else PingPongGame.Current.LeftPaddle.Location = LastUnprocessedTokenInput.PaddleLocation.ToVector2();
+                    if (AmPlayingLeft) PingPongGame.Current.RightPaddle.Location = input.PaddleLocation.ToVector2();
+                    else PingPongGame.Current.LeftPaddle.Location = input.PaddleLocation.ToVector2();
                 }
                 // ReSharper restore ConditionIsAlwaysTrueOrFalseAccordingToNullableAPIContract
 
