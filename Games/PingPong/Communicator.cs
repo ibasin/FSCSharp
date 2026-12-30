@@ -13,14 +13,14 @@ public class Communicator : GameObject
     {
         if (HasToken)
         {
+            Console.WriteLine($"{DateTime.UtcNow.Ticks}: Sending update...");
             SendUpdate();
             HasToken = false;
         }
         else
         {
             NoUpdatesDelta += delta;
-            if (AmPlayingLeft && NoUpdatesDelta > 0.25f) 
-                HasToken = true;
+            if (AmPlayingLeft && NoUpdatesDelta > 0.25f) HasToken = true;
         }
     }
     #endregion
@@ -28,6 +28,8 @@ public class Communicator : GameObject
     #region Methods
     public void ProcessUpdate(TokenInput input)
     {
+        Console.WriteLine($"{DateTime.UtcNow.Ticks}: Receiving update...");
+
         // ReSharper disable ConditionIsAlwaysTrueOrFalseAccordingToNullableAPIContract
         if (PingPongGame.Current.Ball != null && 
             PingPongGame.Current.RightPaddle != null && 
