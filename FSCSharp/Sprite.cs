@@ -66,7 +66,6 @@ public class Sprite : SpriteBase
     {
         get
         {
-            _image = Raylib.LoadImageFromTexture(Texture);
             if (!_imageLoaded)
             {
                 _image = Raylib.LoadImageFromTexture(Texture);
