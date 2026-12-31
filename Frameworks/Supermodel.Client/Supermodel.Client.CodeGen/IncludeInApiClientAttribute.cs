@@ -2,4 +2,4 @@
 
 namespace Supermodel.Client.CodeGen;
 
-public class IncludeInApiClientAttribute : Attribute{}
+public class IncludeInApiClientAttribute : Attribute;

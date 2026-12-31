@@ -1,12 +1,16 @@
 ﻿using PingPong.Networking;
+using Supermodel.Client.CodeGen;
 using Supermodel.Presentation.WebMonk.Controllers.Api;
 
 namespace PingPong.Api.ApiServer;
 
+[ExcludeFromApiClient]
 public class HandshakeInput
 {
     public string RequestIP { get; set; } = null!;
 }
+
+[ExcludeFromApiClient]
 public class HandshakeOutput
 {
     public string ResponseIP { get; set; } = null!;

@@ -1,8 +1,10 @@
-﻿using Supermodel.Presentation.WebMonk.Controllers.Api;
+﻿using Supermodel.Client.CodeGen;
+using Supermodel.Presentation.WebMonk.Controllers.Api;
 using static PingPong.Ball;
 
 namespace PingPong.Api.ApiServer;
 
+[ExcludeFromApiClient]
 public class TokenInput
 {
     public Serving BallServingState { get; set; }
@@ -13,6 +15,7 @@ public class TokenInput
     public Vector2AsClass PaddleLocation { get; set; } = null!;
 }
 
+[ExcludeFromApiClient]
 public class TokenOutput;
 
 public class TokenApiController : CommandApiController<TokenInput, TokenOutput>
