@@ -3,7 +3,6 @@ using System.ComponentModel.DataAnnotations;
 using System.Net;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc;
-using Supermodel.DataAnnotations.Validations;
 using Supermodel.Presentation.Mvc.Models.Api;
 using Supermodel.ReflectionMapper;
 
@@ -19,7 +18,7 @@ public abstract class CommandApiController<TInput, TOutput> : ApiControllerBase
         try
         {
             //Validate input
-            if (input is IAsyncValidatableObject validatableInput)
+            if (input is DataAnnotations.Validations.IAsyncValidatableObject validatableInput)
             {
                 //Validation: we only run ValidateAsync() here because attribute-based validation is already picked up by the framework
                 var vrl = await validatableInput.ValidateAsync(new ValidationContext(validatableInput));

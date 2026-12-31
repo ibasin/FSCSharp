@@ -11,7 +11,7 @@ class Program
     {
         try
         {
-            SolutionMaker.Version = "10.0.3";
+            SolutionMaker.Version = "11.0.0";
 
             //*******Un-comment and run this once to refresh the solution zip
             //Console.WriteLine($"v{SolutionMaker.Version}");
@@ -31,7 +31,15 @@ class Program
             //Console.WriteLine("Version.txt files updated successfully!");
 
             ////Remove .vs directory from XXYXX
-            //Directory.Delete(@"..\..\..\..\..\..\..\XXYXX.Core\XXYXX\.vs", true);
+            //if (Directory.Exists(@"..\..\..\..\..\..\..\XXYXX.Core\XXYXX\.vs"))
+            //{
+            //    Console.Write("Deleting XXYXX\\.vs directory... ");
+            //    Directory.Delete(@"..\..\..\..\..\..\..\XXYXX.Core\XXYXX\.vs", true);
+            //}
+            //else
+            //{
+            //    Console.Write("XXYXX\\.vs directory does not exist, skipping deletion... ");
+            //}
             //Console.WriteLine("Done!");
 
             ////Create zip snapshot of XXYXX solution
