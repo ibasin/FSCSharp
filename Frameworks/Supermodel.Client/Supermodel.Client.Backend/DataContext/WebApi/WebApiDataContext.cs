@@ -54,7 +54,7 @@ public abstract class WebApiDataContext : DataContextBase, IQueryStringProvider,
     #endregion
 
     #region DataContext Commands
-    public async Task<TOutput?> ExecutePostAsync<TInput, TOutput>(string url, TInput input)
+    public async Task<TOutput> ExecutePostAsync<TInput, TOutput>(string url, TInput input)
         where TInput : class, new()
         where TOutput : class, new()
     {
@@ -67,7 +67,7 @@ public abstract class WebApiDataContext : DataContextBase, IQueryStringProvider,
             var response = await httpClient.SendAsync(request);
             var responseContentStr = await response.Content.ReadAsStringAsync();
             if (!response.IsSuccessStatusCode) ThrowSupermodelWebApiException(response.StatusCode, responseContentStr);
-            var output = JsonConvert.DeserializeObject<TOutput>(responseContentStr);
+            var output = JsonConvert.DeserializeObject<TOutput>(responseContentStr)!;
             return output;
         }
     }

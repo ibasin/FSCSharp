@@ -49,6 +49,7 @@ public class ModelGen
         sb.AppendLine("using System.ComponentModel;");
         sb.AppendLine("using System.Runtime.Serialization;");
         sb.AppendLine("using Supermodel.DataAnnotations.Attributes;");
+        sb.AppendLine("using Supermodel.Client.Backend.DataContext.WebApi;");
         sb.AppendLine("// ReSharper restore RedundantUsingDirective");
         sb.AppendLine("");
         sb.AppendLine("// ReSharper disable once CheckNamespace");
@@ -82,8 +83,8 @@ public class ModelGen
                 var commandName = controllerKind == ControllerKindEnum.WMCommand ?
                     controllerType.Name.Replace("ApiController", "") :
                     controllerType.Name.Replace("Controller", "");
-                var inputType = modelTypes[0].Name.Replace("ApiModel", "");
-                var outputType = modelTypes[1].Name.Replace("ApiModel", "");
+                var inputType = modelTypes[0].FullName!.Replace("ApiModel", "");
+                var outputType = modelTypes[1].FullName!.Replace("ApiModel", "");
 
                 sb.AppendLine($"//Extension method for {commandName} command");
                 sb.AppendLine($"public static class {commandName}CommandExt");
@@ -94,7 +95,7 @@ public class ModelGen
                 sb.AppendLineIndentMinus("}");
                 sb.AppendLineIndentMinus("}");
 
-                if (!IsInGlobalCustomTypesDefinedOrSystem(modelTypes[0]))
+                if (!IsInGlobalCustomTypesDefinedOrSystemOrMarkedToBeExcluded(modelTypes[0]))
                 {
                     _globalCustomTypesDefined.Add(modelTypes[0]);
                     sb.AppendLine("// ReSharper disable once PartialTypeWithSinglePart");
@@ -103,10 +104,10 @@ public class ModelGen
                 }
                 else
                 {
-                    sb.AppendLineFormat("//Class {0} is already defined elsewhere", modelTypes[0].Name.Replace("ApiModel", ""));
+                    sb.AppendLineFormat("//Class {0} is already defined elsewhere or marked to be excluded", modelTypes[0].Name.Replace("ApiModel", ""));
                 }
 
-                if (!IsInGlobalCustomTypesDefinedOrSystem(modelTypes[1]))
+                if (!IsInGlobalCustomTypesDefinedOrSystemOrMarkedToBeExcluded(modelTypes[1]))
                 {
                     _globalCustomTypesDefined.Add(modelTypes[1]);
                     sb.AppendLine("// ReSharper disable once PartialTypeWithSinglePart");
@@ -115,7 +116,7 @@ public class ModelGen
                 }
                 else
                 {
-                    sb.AppendLineFormat("//Class {0} is already defined elsewhere", modelTypes[1].Name.Replace("ApiModel", ""));
+                    sb.AppendLineFormat("//Class {0} is already defined elsewhere or marked to be excluded", modelTypes[1].Name.Replace("ApiModel", ""));
                 }
             }
 
@@ -135,7 +136,7 @@ public class ModelGen
                 if (controllerKind == ControllerKindEnum.CRUD || controllerKind == ControllerKindEnum.EnhancedCRUD) restUrlAttribute = $"[RestUrl(\"{controllerType.Name.Replace("Controller", "")}\")]";
                 else restUrlAttribute = $"[RestUrl(\"{controllerType.Name.Replace("ApiController", "")}\")]";
 
-                if (!IsInGlobalCustomTypesDefinedOrSystem(modelTypes[0])) //We do not expect an external type with DetailApiModel suffix
+                if (!IsInGlobalCustomTypesDefinedOrSystemOrMarkedToBeExcluded(modelTypes[0])) //We do not expect an external type with DetailApiModel suffix
                 {
                     _globalCustomTypesDefined.Add(modelTypes[0]);
                     sb.AppendLine(restUrlAttribute);
@@ -145,7 +146,7 @@ public class ModelGen
                 }
                 else
                 {
-                    sb.AppendLineFormat("//Class {0} is already defined elsewhere", modelTypes[0].Name.Replace("DetailApiModel", "").Replace("ApiModel", ""));
+                    sb.AppendLineFormat("//Class {0} is already defined elsewhere or marked to be excluded", modelTypes[0].Name.Replace("DetailApiModel", "").Replace("ApiModel", ""));
                 }
 
                 //if List and Detail types are different, do a separate one here
@@ -155,7 +156,7 @@ public class ModelGen
                     sb.AppendLine(restUrlAttribute);
                     if (!modelTypes[1].Name.EndsWith("ListApiModel")) throw new SupermodelException("List Model " + modelTypes[0].Name + ": names by convention must end with 'ListApiModel'");
 
-                    if (!IsInGlobalCustomTypesDefinedOrSystem(modelTypes[1])) //We do not expect an external type with ListApiModel suffix
+                    if (!IsInGlobalCustomTypesDefinedOrSystemOrMarkedToBeExcluded(modelTypes[1])) //We do not expect an external type with ListApiModel suffix
                     {
                         _globalCustomTypesDefined.Add(modelTypes[1]);
                         sb.AppendLine("// ReSharper disable once PartialTypeWithSinglePart");
@@ -164,7 +165,7 @@ public class ModelGen
                     }
                     else
                     {
-                        sb.AppendLineFormat("//Class {0} is already defined elsewhere", modelTypes[1].Name.Replace("ApiModel", ""));
+                        sb.AppendLineFormat("//Class {0} is already defined elsewhere or marked to be excluded", modelTypes[1].Name.Replace("ApiModel", ""));
                     }
                 }
 
@@ -174,7 +175,7 @@ public class ModelGen
                     sb.AppendLine("");
                     if (!modelTypes[2].Name.EndsWith("SearchApiModel")) throw new SupermodelException("Search Model " + modelTypes[0].Name + ": names by convention must end with 'SearchApiModel'");
 
-                    if (!IsInGlobalCustomTypesDefinedOrSystem(modelTypes[2])) //We do not expect an external type with SearchApiModel suffix
+                    if (!IsInGlobalCustomTypesDefinedOrSystemOrMarkedToBeExcluded(modelTypes[2])) //We do not expect an external type with SearchApiModel suffix
                     {
                         _globalCustomTypesDefined.Add(modelTypes[2]);
                         sb.AppendLine("// ReSharper disable once PartialTypeWithSinglePart");
@@ -183,7 +184,7 @@ public class ModelGen
                     }
                     else
                     {
-                        sb.AppendLineFormat("//Class {0} is already defined elsewhere", modelTypes[2].Name.Replace("ApiModel", ""));
+                        sb.AppendLineFormat("//Class {0} is already defined elsewhere or marked to be excluded", modelTypes[2].Name.Replace("ApiModel", ""));
                     }
                 }
             }
@@ -196,7 +197,7 @@ public class ModelGen
             var types = assembly.GetTypes().Where(x => Attribute.IsDefined(x, typeof(IncludeInApiClientAttribute))).ToList();
             foreach (var type in types)
             {
-                if (!IsInGlobalCustomTypesDefinedOrSystem(type))
+                if (!IsInGlobalCustomTypesDefinedOrSystemOrMarkedToBeExcluded(type))
                 {
                     customTypesDefined.Add(type);
                     _globalCustomTypesDefined.Add(type);
@@ -204,10 +205,13 @@ public class ModelGen
             }
         }
 
-        sb.AppendLine("");
-        sb.AppendLine("#region Types models depend on and types that were specifically marked with [IncludeInApiClient]");
-        sb = GenerateCustomTypes(customTypesDefined, sb);
-        sb.AppendLine("#endregion");
+        if (customTypesDefined.Any())
+        {
+            sb.AppendLine("");
+            sb.AppendLine("#region Types models depend on and types that were specifically marked with [IncludeInApiClient]");
+            sb = GenerateCustomTypes(customTypesDefined, sb);
+            sb.AppendLine("#endregion");
+        }
 
         return sb;
     }
@@ -237,7 +241,7 @@ public class ModelGen
             else if (property.PropertyType != typeof(string) && property.PropertyType.GetInterfaces().Any(x => x.IsGenericType && x.GetGenericTypeDefinition() == typeof(IEnumerable<>)))
             {
                 var genericArgType = property.PropertyType.GetInterfaces().Single(x => x.IsGenericType && x.GetGenericTypeDefinition() == typeof(IEnumerable<>)).GetGenericArguments()[0];
-                if (!IsInGlobalCustomTypesDefinedOrSystem(genericArgType))
+                if (!IsInGlobalCustomTypesDefinedOrSystemOrMarkedToBeExcluded(genericArgType))
                 {
                     customTypesDefined.Add(genericArgType);
                     _globalCustomTypesDefined.Add(genericArgType);
@@ -263,7 +267,7 @@ public class ModelGen
                 sb.AppendFormat("public {0}? {1} ", underlyingPropType.Name, property.Name);
                 if (underlyingPropType.IsEnum)
                 {
-                    if (!IsInGlobalCustomTypesDefinedOrSystem(underlyingPropType))
+                    if (!IsInGlobalCustomTypesDefinedOrSystemOrMarkedToBeExcluded(underlyingPropType))
                     {
                         customTypesDefined.Add(underlyingPropType);
                         _globalCustomTypesDefined.Add(underlyingPropType);
@@ -287,7 +291,7 @@ public class ModelGen
             else if (property.PropertyType.IsEnum || property.PropertyType.IsValueType)
             {
                 sb.AppendFormat("public {0} {1} ", property.PropertyType.Name.Replace("ApiModel", ""), property.Name);
-                if (!IsInGlobalCustomTypesDefinedOrSystem(property.PropertyType))
+                if (!IsInGlobalCustomTypesDefinedOrSystemOrMarkedToBeExcluded(property.PropertyType))
                 {
                     customTypesDefined.Add(property.PropertyType);
                     _globalCustomTypesDefined.Add(property.PropertyType);
@@ -297,7 +301,7 @@ public class ModelGen
             else if (property.PropertyType.IsClass)
             {
                 sb.AppendFormat("public {0} {1} ", property.PropertyType.Name.Replace("ApiModel", ""), property.Name);
-                if (!IsInGlobalCustomTypesDefinedOrSystem(property.PropertyType))
+                if (!IsInGlobalCustomTypesDefinedOrSystemOrMarkedToBeExcluded(property.PropertyType))
                 {
                     customTypesDefined.Add(property.PropertyType);
                     _globalCustomTypesDefined.Add(property.PropertyType);
@@ -473,9 +477,9 @@ public class ModelGen
         }
         return null;
     }
-    private bool IsInGlobalCustomTypesDefinedOrSystem(Type type)
+    private bool IsInGlobalCustomTypesDefinedOrSystemOrMarkedToBeExcluded(Type type)
     {
-        return IsInGlobalCustomTypesDefined(type) || IsSystemType(type);
+        return IsInGlobalCustomTypesDefined(type) || IsSystemType(type) || type.HasAttribute<ExcludeFromApiClientAttribute>();
     }
     private bool IsInGlobalCustomTypesDefined(Type type)
     {
